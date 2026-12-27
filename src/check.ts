@@ -97,7 +97,8 @@ export async function checkSignedMessages(pendingMessages, network) {
     const end = timeMessageProcess.startTimer({ network });
     const provider = snapshot.utils.getProvider(network, {
       broviderUrl,
-      clientName: 'snapshot-relayer'
+      // Keycard key of this service, so brovider knows the requests are ours
+      apiKey: process.env.KEYCARD_API_KEY
     });
     const abi = ['function signedMessages(bytes32) view returns (uint256)'];
     try {
